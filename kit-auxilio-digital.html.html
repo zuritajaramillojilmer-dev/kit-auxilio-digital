@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit de Auxilio Digital | Zurita Jaramillo Jilmer</title>
+    <!-- Font Awesome para íconos profesionales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        /* Header y navegación */
+        header {
+            background: linear-gradient(90deg, #0a1f44 0%, #1a3b6e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #f4b41a;
+            text-shadow: 0 0 10px rgba(244,180,26,0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #f4b41a;
+            bottom: 0;
+            left: 0;
+            transition: 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sección Hero */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #0a1f44 0%, #1a3b6e 50%, #0a1f44 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(244,180,26,0.15) 0%, transparent 50%);
+            animation: rotateGlow 20s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .hero .highlight {
+            color: #f4b41a;
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 2.2rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin: 0.5rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-img-decoration {
+            margin: 2rem auto 0;
+            width: 150px;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="%23f4b41a" stroke-width="4"/><path d="M30 50 L70 50 M50 30 L50 70" stroke="%23f4b41a" stroke-width="4"/><circle cx="50" cy="50" r="20" fill="%23f4b41a" opacity="0.3"/></svg>') center/contain no-repeat;
+            filter: drop-shadow(0 0 20px #f4b41a);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Contenido general */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0a1f44;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #f4b41a;
+            margin: 0.5rem auto 1.5rem;
+            border-radius: 2px;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Tarjetas de características */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #f4b41a;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #0a1f44, #1a3b6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.8rem;
+            color: #0a1f44;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #f4b41a, #ffd966);
+        }
+
+        /* Sección pasos */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            background: white;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .step:hover {
+            background: #0a1f44;
+            color: white;
+        }
+
+        .step-number {
+            background: #f4b41a;
+            color: #0a1f44;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step:hover .step-number {
+            background: white;
+            color: #0a1f44;
+        }
+
+        /* Validación social */
+        .social-proof {
+            background: #0a1f44;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-proof h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .social-icon {
+            font-size: 3rem;
+            background: rgba(255,255,255,0.1);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .social-icon:hover {
+            background: #f4b41a;
+            color: #0a1f44;
+            transform: scale(1.1);
+        }
+
+        .hashtag {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f4b41a;
+            margin: 1rem 0;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1f44;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        footer .university {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        footer .student {
+            font-size: 1.1rem;
+            color: #f4b41a;
+        }
+
+        .button {
+            display: inline-block;
+            background: #f4b41a;
+            color: #0a1f44;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(244,180,26,0.3);
+        }
+
+        .button:hover {
+            background: #ffd966;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(244,180,26,0.4);
+        }
+
+        /* Decoraciones flotantes */
+        .floating-decoration {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .highlight {
+                font-size: 1.8rem;
+            }
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            nav ul {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-shield-haltered"></i> <!-- Ícono de escudo como logo -->
+            <span>Kit de Auxilio Digital</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#propuesta">Propuesta</a></li>
+                <li><a href="#kit">Kit</a></li>
+                <li><a href="#validacion">Validación Social</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Protege tus Derechos Digitales<br><span class="highlight">Kit de Auxilio Digital</span></h1>
+            <p>Una herramienta interactiva para ejercer tu ciudadanía digital basada en la Constitución y los Derechos Humanos</p>
+            <div>
+                <span class="badge"><i class="fas fa-user-graduate"></i> Zurita Jaramillo Jilmer</span>
+                <span class="badge"><i class="fas fa-chalkboard-teacher"></i> Prof. Víctor Hugo Belleza Álvarez</span>
+                <span class="badge"><i class="fas fa-university"></i> Universidad César Vallejo</span>
+            </div>
+            <div class="hero-img-decoration"></div>
+            <p style="margin-top: 1rem; font-style: italic;">Curso: Constitución y Derechos Humanos</p>
+            <a href="#kit" class="button"><i class="fas fa-first-aid"></i> Explorar el Kit</a>
+        </div>
+        <!-- Decoraciones flotantes abstractas -->
+        <div class="floating-decoration" style="top: 10%; left: 5%; font-size: 10rem; color: white;">&#9679;</div>
+        <div class="floating-decoration" style="bottom: 10%; right: 5%; font-size: 8rem; color: white;">&#9632;</div>
+    </section>
+
+    <!-- Introducción / Propuesta -->
+    <div class="container" id="propuesta">
+        <h2 class="section-title">¿Por qué un Kit de Auxilio Digital?</h2>
+        <p class="intro-text">
+            En el entorno digital, derechos como la intimidad, la libertad de expresión y la autodeterminación informativa están en constante riesgo. Este proyecto, enmarcado en el curso de <strong>Constitución y Derechos Humanos</strong>, conecta los principios constitucionales peruanos (Artículo 2, inciso 6) con herramientas prácticas para que la comunidad universitaria pueda prevenir y actuar frente a vulneraciones digitales.
+        </p>
+        <div style="text-align: center; margin: 2rem 0;">
+            <img src="https://picsum.photos/800/300?random=1" alt="Imagen representativa de seguridad digital" style="max-width: 100%; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+        </div>
+    </div>
+
+    <!-- Características del Kit -->
+    <div class="container" id="kit">
+        <h2 class="section-title">Componentes Interactivos del Kit</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Protocolos de Actuación</h3>
+                <p>Guías paso a paso ante robo de identidad, ciberacoso, filtración de datos y suplantación. Respuesta inmediata en crisis digitales.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Guías de Privacidad</h3>
+                <p>Configuración rápida de privacidad en redes sociales, WhatsApp, correo y navegadores. Tutoriales visuales y descargables.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-file-alt"></i>
+                <h3>Plantillas ARCO</h3>
+                <p>Documentos listos para ejercer los derechos de Acceso, Rectificación, Cancelación y Oposición de datos personales ante cualquier entidad.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-question-circle"></i>
+                <h3>Test de Vulnerabilidad</h3>
+                <p>Autodiagnóstico interactivo con retroalimentación inmediata para conocer tu nivel de exposición digital y recibir recomendaciones personalizadas.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin: 2rem 0;">
+            <img src="https://picsum.photos/700/250?random=2" alt="Mockup de test interactivo" style="max-width: 100%; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+        </div>
+    </div>
+
+    <!-- Infografías y más -->
+    <div class="container">
+        <h2 class="section-title">Infografías Animadas</h2>
+        <p class="intro-text">Cápsulas visuales que explican cómo el derecho a la intimidad y la Ley de Protección de Datos Personales se aplican a situaciones cotidianas: compras en línea, redes sociales, apps de mensajería. ¡Aprende con motion graphics!</p>
+        <div style="text-align: center;">
+            <img src="https://picsum.photos/600/300?random=3" alt="Infografía animada placeholder" style="max-width: 80%; border-radius: 20px;">
+        </div>
+    </div>
+
+    <!-- Pasos de validación social -->
+    <div class="container" id="validacion">
+        <h2 class="section-title">Validación a través de Redes Sociales</h2>
+        <p class="intro-text">El Kit no solo se construye desde la teoría: involucramos a la comunidad universitaria en su validación mediante una campaña de participación activa.</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <span>Encuestas de riesgos digitales</span>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <span>Prototipos en redes y feedback</span>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <span>Lanzamiento con reto viral</span>
+            </div>
+        </div>
+        <div class="social-proof">
+            <h2>Únete a la conversación</h2>
+            <div class="social-icons">
+                <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+            </div>
+            <div class="hashtag">#AuxilioDigitalUCV</div>
+            <p>Comparte tus consejos de seguridad, etiqueta a tus compañeros y ayuda a construir una comunidad digital más segura y consciente de sus derechos.</p>
+            <img src="https://picsum.photos/500/150?random=4" alt="Mockup de redes sociales" style="border-radius: 15px; margin-top: 1rem; max-width: 100%;">
+        </div>
+    </div>
+
+    <!-- Footer con datos del estudiante y docente -->
+    <footer id="contacto">
+        <div class="university">Universidad César Vallejo</div>
+        <div>Curso: Constitución y Derechos Humanos</div>
+        <div class="student">Presentado por: <strong>Zurita Jaramillo Jilmer</strong></div>
+        <div>Docente: <strong>Víctor Hugo Belleza Álvarez</strong></div>
+        <p style="margin-top: 1rem; opacity: 0.7;">&copy; 2025 Kit de Auxilio Digital - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
